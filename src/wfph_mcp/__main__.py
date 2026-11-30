@@ -32,7 +32,15 @@ def main(argv: list[str] | None = None) -> None:
     if args.transport == "stdio":
         server.run("stdio")
     else:
-        server.run("streamable-http", host=args.host, port=args.port)
+        import uvicorn
+
+        from .http import create_http_app
+
+        try:
+            app = create_http_app(server, settings, host=args.host)
+        except ValueError as e:
+            p.error(str(e))
+        uvicorn.run(app, host=args.host, port=args.port, log_level=settings.log_level.lower())
 
 
 if __name__ == "__main__":

@@ -92,6 +92,7 @@ All settings are environment variables with the `WFPH_` prefix. They can also be
 | `WFPH_MAX_CONCURRENCY` | `3` | Concurrent model calls |
 | `WFPH_PROGRAM_STATES` | AZ,CA,CO,FL,ID,MT,NV,NM,OK,OR,TX,UT,WA,WY | States used by `check_eligibility` (verify at wildfireprepared.org) |
 | `WFPH_HTTP_HOST` / `WFPH_HTTP_PORT` | `127.0.0.1` / `8000` | Streamable HTTP bind address |
+| `WFPH_HTTP_BEARER_TOKEN` | (required for HTTP) | Shared secret sent by clients as `Authorization: Bearer <token>` |
 
 **Image cost guidance.** Photos are usually 2048–4032 px phone or camera images. A long edge of 1600
 (the default) keeps enough detail for siding, mesh and debris. A long edge of 1024 roughly halves image
@@ -102,6 +103,7 @@ details such as vent mesh and bird stops, so it is not recommended.
 
 ```bash
 uv run wfph-mcp                                   # stdio (default)
+# First set WFPH_HTTP_BEARER_TOKEN in your environment or .env.
 uv run wfph-mcp --transport http --port 8000      # Streamable HTTP at http://127.0.0.1:8000/mcp
 ```
 
@@ -109,11 +111,23 @@ With Docker (Streamable HTTP on port 8000):
 
 ```bash
 docker build -t wfph-mcp .
-docker run --rm -p 8000:8000 -e OPENAI_API_KEY wfph-mcp
+docker run --rm -p 127.0.0.1:8000:8000 -e OPENAI_API_KEY -e WFPH_HTTP_BEARER_TOKEN wfph-mcp
 ```
 
-The HTTP transport has no built-in authentication. Put it behind your gateway or auth proxy, or bind it
-to localhost.
+**HTTP authentication is mandatory, including on localhost.** Startup fails clearly unless
+`WFPH_HTTP_BEARER_TOKEN` contains a non-empty bearer-token value (letters, digits, `-._~+/`, and optional
+trailing `=`). Use a unique random secret of at least 32 bytes, generated with a password manager or
+`python -c 'import secrets; print(secrets.token_urlsafe(32))'`. Store it in your secret manager or
+gitignored `.env`, never in a committed client config. Tokens are compared in constant time and are
+not logged. Missing, invalid or incorrect Authorization headers receive `401` with a
+`WWW-Authenticate: Bearer` challenge, including on existing sessions.
+
+There is no unauthenticated HTTP mode; use stdio for token-free local access. For remote HTTP access,
+terminate TLS at a trusted gateway/reverse proxy and preserve the Authorization header. Gateway
+authentication can provide additional per-user policy, but does not disable the server's token check.
+This is a pre-shared bearer token, not an OAuth authorization server; configure clients to send the
+header directly rather than attempting an OAuth login. Rotate it by updating the server and clients
+and restarting the server.
 
 ## Client configuration
 
@@ -142,7 +156,11 @@ to localhost.
       "args": ["--directory", "${workspaceFolder}", "run", "wfph-mcp"],
       "env": { "OPENAI_API_KEY": "${env:OPENAI_API_KEY}" }
     },
-    "wfph-http": { "type": "http", "url": "http://127.0.0.1:8000/mcp" }
+    "wfph-http": {
+      "type": "http",
+      "url": "http://127.0.0.1:8000/mcp",
+      "headers": { "Authorization": "Bearer ${env:WFPH_HTTP_BEARER_TOKEN}" }
+    }
   }
 }
 ```
@@ -319,6 +337,7 @@ Layout:
 
 - `src/wfph_mcp/`
   - `server.py`: MCP tools
+  - `http.py`: authenticated HTTP app factory (`create_http_app`); use this rather than the SDK's raw app
   - `assess.py`: fetch → normalize → joint model call → decisions and roll-up
   - `prompt.py`
   - `images.py`
