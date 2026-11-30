@@ -159,3 +159,4 @@ dmypy.json
 /tests/tmp*/
 organized_images/
 annotations/
+example_data/

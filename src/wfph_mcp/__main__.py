@@ -1,0 +1,34 @@
+"""CLI entry point: ``wfph-mcp [--transport stdio|http]``."""
+
+from __future__ import annotations
+
+import argparse
+import logging
+import sys
+
+from .config import get_settings
+
+
+def main(argv: list[str] | None = None) -> None:
+    settings = get_settings()
+    p = argparse.ArgumentParser(prog="wfph-mcp", description="WFPH photo-assessment MCP server")
+    p.add_argument("--transport", choices=["stdio", "http"], default="stdio")
+    p.add_argument("--host", default=settings.http_host)
+    p.add_argument("--port", type=int, default=settings.http_port)
+    args = p.parse_args(argv)
+
+    # Logs go to stderr so they never corrupt the stdio protocol stream.
+    logging.basicConfig(stream=sys.stderr, level=settings.log_level.upper(),
+                        format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+
+    from .server import create_server
+
+    server = create_server(settings)
+    if args.transport == "stdio":
+        server.run("stdio")
+    else:
+        server.run("streamable-http", host=args.host, port=args.port)
+
+
+if __name__ == "__main__":
+    main()

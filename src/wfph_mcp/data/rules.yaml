@@ -1,0 +1,1174 @@
+# Wildfire Prepared Home (WFPH) rules catalog.
+#
+# Derived from:
+#   TS       = IBHS Wildfire Prepared Home Technical Standard, December 2025 (docs/WFPH-Technical-Standard-12-25.pdf)
+#   CL       = Wildfire Prepared Home: How-To Prepare Checklist (docs/WPH-How-To-Prepare-My-Home-Checklist.pdf)
+#   RA       = Wildfire Prepared Home: Home Readiness Assessment (docs/Assessment.pdf)
+#   TB-2025-01 = Technical Bulletin WP 2025-01 Single-ply Roof Membranes
+#   TB-2026-01 = Technical Bulletin WP 2026-01 Decorative Gable and Eave Framing Members
+#   TB-2026-02 = Technical Bulletin WP 2026-02 Stucco-Coated Foam Shutters and Architectural Features
+#
+# Levels: "essential" (TS "Base") and "enhanced" (TS "Plus"). Enhanced includes all essential items,
+# except items listed in an enhanced item's `supersedes`.
+#
+# photo_verifiable:
+#   yes     - can normally be judged from clear photos
+#   partial - photos give strong evidence but a rating/spec or hidden detail may need a document or close-up
+#   no      - cannot be confirmed from photos alone (documentation required); photos can only show red flags
+
+version: "2025-12"
+standard: "IBHS Wildfire Prepared Home Technical Standard, December 2025"
+
+measurement_references:
+  - "Standard exterior door: ~80 in (6 ft 8 in) tall, ~36 in wide."
+  - "Garage door: ~7 ft tall; single ~8-9 ft wide, double ~16 ft wide."
+  - "Adult person: ~5.5-6 ft tall; an adult stride/step is ~2.5 ft."
+  - "Brick course ~2.7 in (3 courses ~8 in); concrete block (CMU) course 8 in."
+  - "Lap siding exposure typically 4-8 in per board; fiber-cement lap usually 5-7 in."
+  - "Stair riser ~7 in; standard step ~11 in deep."
+  - "Residential trash/recycling bin ~3.5-4 ft tall."
+  - "Car ~15 ft long, ~6 ft wide; parking-space width ~9 ft."
+  - "Fence panels typically 6-8 ft wide; privacy fences ~6 ft tall."
+  - "Typical gutter 5-6 in wide; downspout ~2x3 in."
+  - "Single story of a house ~9-10 ft (wall height); eave typically 8-10 ft above grade on a single story."
+  - "Hose bib / outdoor faucet usually ~12-18 in above grade; electrical outlet ~12-18 in above grade."
+  - "1/8 in mesh: about the thickness of two stacked pennies; a pencil tip should NOT pass through."
+
+statuses:
+  compliant: "Requirement is clearly met in the photos."
+  non_compliant: "Requirement is clearly not met and needs real mitigation work (remediation provided)."
+  needs_changes: "Mostly met; a minor, quick fix is needed (e.g., clear debris, move a bin or a chair)."
+  needs_more_info: "Cannot decide from the photos: another photo angle, a close-up, a clarification or a document is needed."
+  not_applicable: "The feature does not exist on this property / in this area (e.g., no gutters, no deck)."
+
+# Mapping from IBHS evaluator photo categories (folder names used in IBHS submissions) to catalog areas.
+# The first area listed is the primary target for that photo category.
+photo_categories:
+  "0-5 Feet Photos": [zone_0_5, wall_base_6in, vents, decks]
+  "5-30 Feet Photos": [zone_5_30, large_items, accessory_structures, fences]
+  "Six Inch Vertical Photos": [wall_base_6in]
+  "Home Exterior Vent Photos": [vents]
+  "Roof Vent Photos": [vents, roof]
+  "Roof Cover Material Photos": [roof]
+  "Gutter and Downspout Photos": [gutters]
+  "Eave and Soffit Photos": [eaves_soffits, vents]
+  "Siding Material Photos": [exterior_walls, wall_base_6in]
+  "Windows Photos": [windows]
+  "Doors Photos": [doors]
+  "Decks Photos": [decks, overhead_structures]
+  "Structures Outbuildings Photos": [accessory_structures, overhead_structures]
+  "Front Of Home Wide Angle Photo": [eligibility, zone_0_5, zone_5_30, roof]
+  "Back Of Home Wide Angle Photo": [eligibility, zone_0_5, zone_5_30, roof]
+  "Left Side Of Home Wide Angle Photo": [eligibility, zone_0_5, zone_5_30]
+  "Right Side Of Home Wide Angle Photo": [eligibility, zone_0_5, zone_5_30]
+  "Misc Photos": []
+
+areas:
+  # ------------------------------------------------------------------ ELIGIBILITY
+  - id: eligibility
+    name: "Eligibility (dwelling type and condition)"
+    description: >-
+      Program eligibility checks that photos can support: qualifying dwelling type on a permanent
+      foundation, no more than 3 stories above grade, and not under active construction.
+      Location (state) and ownership structure are checked deterministically by check_eligibility.
+    photo_guidance: "Wide-angle photos of front, back and both sides from ~30 ft away, corner to corner."
+    items:
+      - id: elig_dwelling_type
+        title: "Qualifying dwelling type"
+        level: essential
+        requirement: >-
+          Dwelling must be a single-family detached home, modular home, HUD-code manufactured home built
+          after July 1994, or an owner-occupied attached unit (townhome/duplex/triplex up to 3 units)
+          without a managing entity where the whole building participates. Commercial, mixed-use,
+          nonresidential, multifamily rental apartments, condominiums and mobile homes (pre-June 1976)
+          are not eligible.
+        visual_cues:
+          - "Single freestanding residence vs. multi-unit building, storefronts or commercial signage."
+          - "Chassis, skirting, hitch or narrow single-wide form suggests manufactured/mobile home (age needs documents)."
+        measurement_hints: []
+        exceptions:
+          - "Attached units (up to 3) may qualify case-by-case when all owners participate and there is no managing entity."
+        remediation: "Not remediable by mitigation; confirm dwelling type with IBHS."
+        photo_verifiable: "partial"
+        evidence_needed: "Wide-angle photos of all sides; manufactured-home build date/HUD label if applicable."
+        source_refs: ["TS 1.1.3", "RA Dwelling Type"]
+      - id: elig_stories
+        title: "No more than 3 stories above grade"
+        level: essential
+        requirement: "Building limited to three stories above grade (taller buildings case-by-case)."
+        visual_cues:
+          - "Count rows of windows / floor lines above grade on each side, including walk-out levels."
+        measurement_hints:
+          - "One story is roughly 9-10 ft of wall height."
+        exceptions:
+          - "Buildings over 3 stories may qualify case-by-case."
+        remediation: "Not remediable; request case-by-case review from IBHS."
+        photo_verifiable: "yes"
+        evidence_needed: "Wide-angle photos of every side, including any downhill/walk-out side."
+        source_refs: ["TS 1.1.3", "RA Dwelling Type"]
+      - id: elig_permanent_foundation
+        title: "Permanent foundation"
+        level: essential
+        requirement: "Dwelling must be on a permanent foundation."
+        visual_cues:
+          - "Concrete/masonry foundation or stem wall visible at base; no wheels, axles, hitch or temporary blocking."
+        measurement_hints: []
+        exceptions: []
+        remediation: "Not remediable by mitigation."
+        photo_verifiable: "partial"
+        evidence_needed: "Photos showing the base of the walls / foundation on multiple sides."
+        source_refs: ["TS 1.1.3", "RA Dwelling Type"]
+      - id: elig_not_under_construction
+        title: "Not under active construction"
+        level: essential
+        requirement: "Properties under active construction are not eligible."
+        visual_cues:
+          - "Scaffolding, exposed framing/sheathing, house wrap, missing siding or roofing, construction dumpsters or material stockpiles."
+        measurement_hints: []
+        exceptions: []
+        remediation: "Finish construction before applying."
+        photo_verifiable: "yes"
+        evidence_needed: "Wide-angle photos of all sides."
+        source_refs: ["TS 1.1.3"]
+
+  # ------------------------------------------------------------------ 0-5 FT
+  - id: zone_0_5
+    name: "0-5 Foot Noncombustible Zone"
+    description: >-
+      Area within 5 ft horizontally of the exterior walls and of the outermost posts of any combustible
+      deck/overhead structure, extending vertically to the sky. Must be noncombustible.
+    photo_guidance: >-
+      Stand at each corner and take at least two photos per side showing the full length of the wall and
+      the ground 5 ft out; include fences, gates and areas under/around decks.
+    items:
+      - id: z05_vegetation
+        title: "No vegetation within 5 ft"
+        level: essential
+        requirement: >-
+          All vegetation (grass, weeds, flowers, succulents, cacti, plants, shrubs, bushes, vines and
+          vegetative debris) removed within 5 ft to bare mineral soil. No exceptions, even if irrigated or
+          labeled fire-resistant.
+        visual_cues:
+          - "Any green plant, lawn edge, shrub, flower bed, vine on the wall or weeds growing through gravel within ~5 ft of the wall."
+          - "Dry leaves, pine needles or other vegetative debris collected against the wall or in corners."
+        measurement_hints:
+          - "5 ft is about one adult's height, ~1.5 standard door widths, or ~2 adult strides from the wall."
+          - "A planted bed that clearly ends at or beyond ~5 ft from the wall is acceptable."
+        exceptions:
+          - "On deck/patio walking surfaces: up to 10 noncombustible pots (terra cotta/clay/ceramic) with plants under 36 in tall and wide (see decks)."
+        remediation: "Remove all plants and vegetative debris within 5 ft to bare soil and replace with gravel, pavers, rock or concrete."
+        photo_verifiable: "yes"
+        evidence_needed: "Photos along each wall showing the ground out to 5 ft."
+        source_refs: ["TS 2.2.1", "CL 1a", "RA 1a"]
+      - id: z05_trees_overhang
+        title: "No trees, limbs or branches in or over the zone"
+        level: essential
+        requirement: "All trees, limbs, branches and vines within or overhanging the 0-5 ft zone removed (zone extends vertically to the sky)."
+        visual_cues:
+          - "Tree trunks within ~5 ft of the wall; branches or canopy above the roof edge/eave or above the 5 ft strip."
+        measurement_hints:
+          - "Compare canopy edge to roof eave line: branches visibly over the eave or within ~5 ft of the wall line fail."
+        exceptions: []
+        remediation: "Remove trees within 5 ft and prune back all limbs so none overhang the 0-5 ft zone or roof."
+        photo_verifiable: "yes"
+        evidence_needed: "Photos looking along each wall and upward at the eave/roof line."
+        source_refs: ["TS 2.2.1", "CL 1b", "RA 1b"]
+      - id: z05_groundcover
+        title: "Noncombustible groundcover"
+        level: essential
+        requirement: >-
+          No combustible groundcover within 5 ft (wood or rubber mulch, bark, pine needles, artificial turf,
+          exposed weed cloth). Only noncombustible hardscape: bare dirt, gravel, pavers, river rock,
+          decomposed granite, stepping stones, concrete.
+        visual_cues:
+          - "Brown/red wood chips or bark, shredded rubber, artificial turf, black landscape fabric showing through rock."
+        measurement_hints:
+          - "Check the whole 5 ft strip; mulch beds beginning beyond ~5 ft are acceptable."
+        exceptions: []
+        remediation: "Remove mulch/turf/weed cloth within 5 ft and replace with gravel, rock, pavers or concrete."
+        photo_verifiable: "yes"
+        evidence_needed: "Close-to-medium photos of the ground along each wall."
+        source_refs: ["TS 2.2.1", "CL 1c", "RA 1c"]
+      - id: z05_fences
+        title: "Noncombustible fences, gates and retaining walls within 5 ft"
+        level: essential
+        requirement: >-
+          Fences, posts, gates and retaining walls within 5 ft must be noncombustible (metal, chain link,
+          iron, concrete, masonry, stone). Wood, vinyl, composite and fire-rated coatings are not permitted.
+        visual_cues:
+          - "Wood or vinyl fence/gate that attaches to or comes within ~5 ft of the house (the first 5 ft of fence from the wall)."
+          - "Timber/railroad-tie retaining walls near the house."
+          - "Metal gate or a 5 ft metal transition section where the fence meets the house is compliant."
+        measurement_hints:
+          - "Wood fence panels are typically 6-8 ft wide: the panel touching the house is inside the zone."
+        exceptions: []
+        remediation: "Replace at least the first 5 ft of fence/gate/posts from the house (and any retaining wall within 5 ft) with metal or masonry."
+        photo_verifiable: "yes"
+        evidence_needed: "Photo of each fence/gate connection to the house."
+        source_refs: ["TS 2.2.1", "CL 1d", "RA 1d"]
+      - id: z05_vehicles
+        title: "No parked vehicles or equipment within 5 ft"
+        level: essential
+        requirement: "No vehicles, motorcycles, trailers, boats, campers, RVs, ATVs, golf carts or riding mowers parked/stored within 5 ft."
+        visual_cues:
+          - "Vehicle, trailer, boat or mower parked right next to the wall."
+        measurement_hints:
+          - "A car parked on a driveway well away from the wall is fine; a car close to a garage door at time of photo can be noted but is a movable item."
+        exceptions: []
+        remediation: "Park/store vehicles and equipment more than 5 ft from the building."
+        photo_verifiable: "yes"
+        evidence_needed: "Photos of driveway/side yards along the house."
+        source_refs: ["TS 2.2.1", "CL 1e", "RA 1e"]
+      - id: z05_combustible_items
+        title: "No combustible items within 5 ft"
+        level: essential
+        requirement: >-
+          Remove combustible items within 5 ft: firewood, combustible furniture (wood, wicker, plastic),
+          drapes, hot tubs, hanging lamps, window AC units, large rugs, privacy dividers, plastic rain barrels,
+          wine barrels, wood planters, plastic/wood containers, playsets, saunas, sheds, storage containers,
+          shade screens and retractable shade screens without noncombustible housing.
+        visual_cues:
+          - "Wood/plastic furniture, wood planter boxes, storage bins, firewood, wood piles, plastic sheds, tarps, large rugs next to the house."
+        measurement_hints: []
+        exceptions:
+          - "Permitted in limited numbers: door mats, string lights, TVs, speakers, bird feeders, pet doors/beds, trash/recycle bins, kids' toys, pool pumps/accessories, garden hoses, BBQ grills with propane tank and cover, HVAC units, plastic downspout extensions, retractable shade screens with noncombustible housing, solar battery enclosures, irrigation valves."
+          - "Combustible furniture may be replaced with noncombustible-framed (metal/aluminum/cast iron) furniture."
+          - "Movable allowed items must be moved indoors or 30 ft away during Red Flag Warnings."
+        remediation: "Remove combustible items from within 5 ft or replace with noncombustible (metal-framed) alternatives."
+        photo_verifiable: "yes"
+        evidence_needed: "Photos along each wall, including patios and side yards."
+        source_refs: ["TS 2.2.1", "CL 1f", "RA 1f"]
+
+  # ------------------------------------------------------------------ 5-30 FT
+  - id: zone_5_30
+    name: "5-30 Foot Defensible Space (vegetation)"
+    description: >-
+      Area from 5 ft to 30 ft from the building and attachments (or to the property line if closer).
+      Vegetation must be spaced and maintained to limit fire spread.
+    photo_guidance: "Photos from the house outward and from ~30 ft looking back at each side, showing trees, shrubs, grass and wood piles."
+    items:
+      - id: z530_tree_limbing
+        title: "Trees limbed up"
+        level: essential
+        requirement: "Tree limbs pruned to at least 6 ft above ground, or to one-third of tree height for trees under 18 ft tall."
+        visual_cues:
+          - "Lowest branches compared with a person, door or fence height; branches touching the ground or shrubs underneath (ladder fuels)."
+        measurement_hints:
+          - "6 ft is about a standard fence height or slightly below a door top (6 ft 8 in)."
+        exceptions: []
+        remediation: "Prune lower limbs to at least 6 ft (or 1/3 tree height for trees under 18 ft)."
+        photo_verifiable: "yes"
+        evidence_needed: "Photos showing tree trunks and lowest branches with a size reference."
+        source_refs: ["TS 2.2.2.1", "CL 2a", "RA 2a"]
+      - id: z530_tree_spacing
+        title: "Tree / hedge spacing from the home"
+        level: essential
+        requirement: >-
+          Hedges or continuous rows of trees, or trees touching other vegetation, must be at least 10 ft
+          from exterior walls with 10 ft horizontal spacing from other trees. Isolated trees must be at least
+          5 ft from the home.
+        visual_cues:
+          - "Continuous canopy or tree rows near the house; trees touching shrubs/hedges within ~10 ft of the wall."
+        measurement_hints:
+          - "10 ft is about a single-story wall height or ~3 standard door widths."
+        exceptions: []
+        remediation: "Remove or thin trees/hedges so continuous vegetation is at least 10 ft from the home and spaced 10 ft apart."
+        photo_verifiable: "partial"
+        evidence_needed: "Wide photos showing trees relative to the house."
+        source_refs: ["TS 2.2.2.1", "CL 2a", "RA 2a"]
+      - id: z530_chimney_clearance
+        title: "Branches 10 ft from chimney/stovepipe"
+        level: essential
+        requirement: "All branches at least 10 ft from chimney and stovepipe outlets."
+        visual_cues:
+          - "Branches near or above a chimney or flue pipe."
+        measurement_hints:
+          - "A chimney cap is typically ~2 ft wide; 10 ft is roughly 5 cap widths."
+        exceptions: []
+        remediation: "Prune branches back at least 10 ft from chimney/stovepipe outlets."
+        photo_verifiable: "yes"
+        evidence_needed: "Photo of roof showing chimney and surrounding trees (if a chimney exists)."
+        source_refs: ["TS 2.2.2.1", "CL 2a", "RA 2a"]
+      - id: z530_shrub_spacing
+        title: "Shrub spacing, islands and hedges"
+        level: essential
+        requirement: >-
+          Shrub groupings ("islands") under 10 ft in total horizontal diameter; spacing from other vegetation
+          of 2x the tallest plant's height (max 10 ft required); hedges/rows of shrubs at least 10 ft from
+          exterior walls; shrubs taller than 2 ft not under trees.
+        visual_cues:
+          - "Large continuous shrub masses, hedges near the house, tall shrubs under tree canopies."
+        measurement_hints:
+          - "A 3 ft shrub needs ~6 ft clearance; anything over 5 ft tall needs 10 ft."
+          - "2 ft is about knee-to-thigh height on an adult."
+        exceptions: []
+        remediation: "Thin shrub masses into islands under 10 ft wide, space them 2x their height (up to 10 ft), move hedges 10 ft from the home, remove shrubs over 2 ft under trees."
+        photo_verifiable: "partial"
+        evidence_needed: "Photos of shrub beds with size references."
+        source_refs: ["TS 2.2.2.1", "CL 2b", "RA 2b"]
+      - id: z530_grass_maintenance
+        title: "Grass height and dead vegetation"
+        level: essential
+        requirement: >-
+          Annual grasses cut below 4 in (continuous groundcover up to 18 in only on slopes for erosion
+          control); dead and dying vegetation (grass, weeds, plants, shrubs, trees, logs, stumps, branches,
+          leaves, pine needles) routinely removed.
+        visual_cues:
+          - "Tall, dry or seed-headed grass; dead shrubs; brown branches; piles of leaves/needles; stumps and logs."
+        measurement_hints:
+          - "4 in is about the height of a shoe/ankle; tall grass reaching mid-calf (~10 in+) fails."
+        exceptions:
+          - "Groundcover under 18 in on slopes where needed for erosion control, when isolated from other fuels."
+        remediation: "Mow grass below 4 in and remove all dead/dying vegetation and debris."
+        photo_verifiable: "yes"
+        evidence_needed: "Photos of yard areas within 30 ft."
+        source_refs: ["TS 2.2.2.1", "CL 2c", "RA 2c"]
+      - id: z530_firewood
+        title: "Firewood at least 30 ft away"
+        level: essential
+        requirement: "Wood piles stored at least 30 ft from the building unless inside a compliant accessory structure; fire-retardant tarps not permitted."
+        visual_cues:
+          - "Stacked firewood, log piles or tarped wood within 30 ft."
+        measurement_hints:
+          - "30 ft is roughly 2 car lengths or 3 single-story wall heights."
+        exceptions:
+          - "Stored inside a compliant accessory structure."
+        remediation: "Move firewood at least 30 ft from the home (or into a compliant structure); remove tarps."
+        photo_verifiable: "yes"
+        evidence_needed: "Photos of any wood storage."
+        source_refs: ["TS 2.2.2.1", "CL 2d", "RA 2d"]
+
+  # ------------------------------------------------------------------ LARGE ITEMS
+  - id: large_items
+    name: "Other large items within 30 ft (tanks, hot tubs, outdoor kitchens)"
+    description: "Propane/fuel tanks, combustible water tanks, hot tubs/saunas and outdoor kitchens/bars/built-ins within 30 ft."
+    photo_guidance: "Photos of each tank, hot tub, sauna or outdoor kitchen showing its distance to the house and the ground around it."
+    items:
+      - id: li_fuel_tanks
+        title: "Propane (LPG) and fuel tanks"
+        level: essential
+        requirement: >-
+          Tank at least 30 ft from the building (or buried), OR at least 10 ft away with 10 ft of
+          noncombustible clearance to bare mineral soil under/around the tank (no vegetation, fences,
+          combustibles) plus a further 10 ft reduced-fuel ring (grass under 4 in, no shrubs/small trees,
+          no dead vegetation).
+        visual_cues:
+          - "Above-ground propane/diesel/kerosene tank; ground and vegetation around it; distance to the house."
+        measurement_hints:
+          - "A 500-gal propane tank is ~10 ft long; a 250-gal tank ~7.5 ft; a 100-lb cylinder ~4 ft tall."
+        exceptions:
+          - "Healthy mature trees limbed at least 6 ft above the tank are allowed."
+          - "Small BBQ grill propane cylinders are covered under combustible-item exceptions."
+        remediation: "Relocate the tank to 30 ft, or establish 10 ft noncombustible clearance plus a 10 ft reduced-fuel ring."
+        photo_verifiable: "yes"
+        evidence_needed: "Photos of the tank from two sides showing surroundings and the house."
+        source_refs: ["TS 2.2.2.2", "CL 4a", "RA 4a"]
+      - id: li_water_tanks
+        title: "Combustible water storage tanks"
+        level: essential
+        requirement: >-
+          At least 5 ft from exterior walls and other large combustibles, not under a combustible overhead
+          structure, with a 0-5 ft noncombustible zone under and around each tank.
+        visual_cues:
+          - "Plastic water tanks/rain barrels larger than a barrel; ground under them."
+        measurement_hints: []
+        exceptions:
+          - "Multiple tanks may be within 5 ft of each other."
+        remediation: "Move tanks 5 ft from the home and other combustibles and surround with gravel/concrete."
+        photo_verifiable: "yes"
+        evidence_needed: "Photo of each tank and surrounding ground."
+        source_refs: ["TS 2.2.2.2", "CL 4d", "RA 4d"]
+      - id: li_hot_tubs_saunas
+        title: "Hot tubs and saunas"
+        level: essential
+        requirement: >-
+          At least 10 ft from exterior walls and other large combustibles; not under a combustible
+          overhead structure; on a combustible deck, noncombustible material under the tub extending 2 ft
+          beyond all sides; on a noncombustible surface, a 0-5 ft noncombustible zone around it.
+        visual_cues:
+          - "Hot tub or sauna location relative to the house, pergola/covered porch, deck material underneath."
+        measurement_hints:
+          - "A typical hot tub is 7-8 ft square."
+        exceptions: []
+        remediation: "Relocate the tub/sauna 10 ft from the home and out from under overhead structures; add noncombustible pad extending 2 ft."
+        photo_verifiable: "yes"
+        evidence_needed: "Photos showing the tub/sauna, its base and distance to the house."
+        source_refs: ["TS 2.1.5.3", "CL 4b", "RA 4b"]
+      - id: li_outdoor_kitchens
+        title: "Outdoor kitchens, bars and built-ins"
+        level: essential
+        requirement: >-
+          All horizontal surfaces (countertops, benches) noncombustible; combustible cabinets/built-ins have
+          6 in of noncombustible material at their base; if attached to a home with combustible siding,
+          6 in noncombustible backsplash above horizontal surfaces.
+        visual_cues:
+          - "Stone/concrete/metal countertops vs. wood; base of cabinets; backsplash against siding."
+        measurement_hints: []
+        exceptions: []
+        remediation: "Replace combustible countertops; add 6 in noncombustible base and backsplash."
+        photo_verifiable: "yes"
+        evidence_needed: "Photos of the kitchen/bar including base and wall connection."
+        source_refs: ["TS 2.1.5.3", "CL 4c", "RA 4c"]
+      - id: li_outdoor_kitchens_nc
+        title: "Outdoor kitchens fully noncombustible (Enhanced)"
+        level: enhanced
+        requirement: "Outdoor kitchens, bars and built-ins constructed entirely of noncombustible materials."
+        visual_cues:
+          - "Any wood, composite or plastic cabinetry, framing or trim."
+        measurement_hints: []
+        exceptions: []
+        remediation: "Rebuild with masonry, stone, concrete or metal."
+        photo_verifiable: "partial"
+        evidence_needed: "Photos of all sides of the built-in."
+        source_refs: ["TS 3.1.8.2"]
+        supersedes: [li_outdoor_kitchens]
+
+  # ------------------------------------------------------------------ ROOF
+  - id: roof
+    name: "Roof covering"
+    description: "Class A roof covering, maintained free of vegetative debris, with bird stops on barrel tile / corrugated roofs."
+    photo_guidance: "Photos of each roof plane, a close-up of the roofing material, eave ends, valleys and any flat roof sections."
+    items:
+      - id: roof_class_a
+        title: "Class A roof covering material"
+        level: essential
+        requirement: >-
+          Roof covering is Class A per ASTM E108/UL 790. Typical Class A materials: fiberglass composition
+          asphalt shingles, concrete and clay tile, metal shingles/sheets, slate. Wood shake/shingle roofs
+          (even treated) and plastic corrugated panels are not permitted.
+        visual_cues:
+          - "Asphalt shingles (granular surface, tabs/laminated), concrete/clay tile, standing-seam or corrugated metal, slate = typically Class A."
+          - "Wood shakes/shingles (split, weathered gray/brown wood) or plastic/fiberglass corrugated panels = not permitted."
+        measurement_hints: []
+        exceptions: []
+        remediation: "Replace the roof covering with a Class A rated roof covering."
+        photo_verifiable: "partial"
+        evidence_needed: "Close-up of the roof covering; product/permit documentation if rating is uncertain."
+        source_refs: ["TS 2.1.1", "CL 5a", "RA 5a"]
+      - id: roof_single_ply
+        title: "Single-ply membrane on low-slope roofs"
+        level: essential
+        requirement: >-
+          Single-ply membranes (TPO, PVC, KEE) on flat/low-slope roofs are allowed only as part of a tested
+          and listed Class A assembly, proven by approved plans + final inspection, or by contractor records
+          plus layer-by-layer photo documentation and test documentation.
+        visual_cues:
+          - "Flat/low-slope roof with smooth white/gray sheet membrane and heat-welded seams."
+          - "Metal or modified bitumen on low slopes is accepted as part of a Class A system."
+        measurement_hints: []
+        exceptions: []
+        remediation: "Provide Class A assembly documentation per TB WP 2025-01, or retrofit/replace with a documented Class A assembly."
+        photo_verifiable: "no"
+        evidence_needed: "Approved plans and final inspection, or contractor invoice + label photos + test report."
+        source_refs: ["TS 2.1.1", "TB-2025-01"]
+      - id: roof_debris
+        title: "Roof clear of vegetative debris"
+        level: essential
+        requirement: "Roof kept clear of leaves, pine needles and other vegetative debris."
+        visual_cues:
+          - "Leaves/needles in valleys, behind chimneys, at roof-to-wall intersections, moss buildup."
+        measurement_hints: []
+        exceptions: []
+        remediation: "Clear all vegetative debris from the roof (minor maintenance)."
+        photo_verifiable: "yes"
+        evidence_needed: "Photos of roof planes and valleys."
+        source_refs: ["TS 2.1.1", "CL 5b", "RA 5b"]
+      - id: roof_bird_stops
+        title: "Bird stops on barrel tile / corrugated roofs"
+        level: essential
+        requirement: "Barrel tile or corrugated roof coverings have noncombustible bird stops closing the open ends at the eave."
+        visual_cues:
+          - "Open half-round gaps under the first course of barrel tiles or under corrugated panels at the eave edge."
+        measurement_hints: []
+        exceptions:
+          - "Not applicable to flat tile, shingle, standing-seam or slate roofs."
+        remediation: "Install noncombustible (metal or mortar) bird stops at all eave ends."
+        photo_verifiable: "yes"
+        evidence_needed: "Close-up of the eave edge of the roof."
+        source_refs: ["TS 2.1.1", "CL 5a"]
+
+  # ------------------------------------------------------------------ GUTTERS
+  - id: gutters
+    name: "Gutters and downspouts"
+    description: "Where provided, gutters and downspouts are noncombustible and clear of debris; Enhanced also requires noncombustible gutter covers."
+    photo_guidance: "Photos of gutters along each side (ideally from a ladder or showing inside the gutter) and the downspouts."
+    items:
+      - id: gutter_material
+        title: "Noncombustible gutters and downspouts"
+        level: essential
+        requirement: "Gutters and downspouts made of noncombustible material (e.g., aluminum, steel, copper). Vinyl/plastic not permitted."
+        visual_cues:
+          - "Seamless aluminum or steel gutters with crimped downspout elbows = metal; thick molded vinyl with snap joints/brackets = plastic."
+        measurement_hints: []
+        exceptions:
+          - "Plastic downspout extensions at the ground are permitted."
+          - "Not applicable if the home has no gutters."
+        remediation: "Replace vinyl/plastic gutters or downspouts with metal."
+        photo_verifiable: "yes"
+        evidence_needed: "Photos of gutters and downspouts."
+        source_refs: ["TS 2.1.2", "CL 6a", "RA 6a"]
+      - id: gutter_debris
+        title: "Gutters clear of debris"
+        level: essential
+        requirement: "Gutters and downspouts maintained clear of vegetative debris."
+        visual_cues:
+          - "Leaves, needles or plants visible in or sticking out of gutters; overflow staining."
+        measurement_hints: []
+        exceptions: []
+        remediation: "Clean gutters and downspouts (minor maintenance)."
+        photo_verifiable: "partial"
+        evidence_needed: "Photo looking into the gutter or showing gutter guards."
+        source_refs: ["TS 2.1.2", "CL 6b", "RA 6b"]
+      - id: gutter_covers
+        title: "Noncombustible gutter covers (Enhanced)"
+        level: enhanced
+        requirement: "Gutters covered with a noncombustible gutter guard (metal mesh/screen), in addition to noncombustible gutters."
+        visual_cues:
+          - "Metal micro-mesh or perforated metal guard over the gutter opening; plastic or foam guards do not qualify."
+        measurement_hints: []
+        exceptions: []
+        remediation: "Install noncombustible (metal) gutter covers."
+        photo_verifiable: "partial"
+        evidence_needed: "Close-up of gutter top surface."
+        source_refs: ["TS 3.1.1", "CL Enhanced 3"]
+
+  # ------------------------------------------------------------------ VENTS
+  - id: vents
+    name: "Vents"
+    description: >-
+      All ventilation openings (roof, ridge, gable, eave/soffit, foundation/crawl space) are ember
+      resistant: ASTM E2886 rated vents or covered with 1/8 in noncombustible corrosion-resistant mesh.
+    photo_guidance: "Close-ups of each vent type (gable, soffit, foundation, roof/ridge, dryer) showing the mesh or vent label."
+    items:
+      - id: vent_ember_protection
+        title: "Ember-resistant vents or 1/8 in mesh"
+        level: essential
+        requirement: >-
+          Attic, gable, ridge, eave/soffit, cornice, foundation, crawl space and underfloor vents are either
+          ASTM E2886 flame- and ember-resistant vents (joints sealed per manufacturer) or covered with
+          noncombustible corrosion-resistant metal mesh with openings no larger than 1/8 in.
+        visual_cues:
+          - "Fine metal mesh (very small openings) behind the louvers vs. 1/4 in hardware cloth or no screen."
+          - "Brand-name ember vents (e.g., baffle/honeycomb designs)."
+          - "Plastic vents or plastic screens."
+        measurement_hints:
+          - "1/8 in mesh: openings about the thickness of two stacked pennies; 1/4 in hardware cloth openings look ~twice as big and a pencil tip passes."
+          - "Compare mesh openings to the vent's screw heads (~1/4 in)."
+        exceptions:
+          - "Plumbing vents are excluded."
+          - "Forced-air vents (dryer, central vacuum) use a louver/flap instead of mesh (see vent_forced_air)."
+        remediation: "Cover vents with 1/8 in corrosion-resistant metal mesh or replace with ASTM E2886 listed vents."
+        photo_verifiable: "partial"
+        evidence_needed: "Close-up photo of each vent type; product label/documentation for rated vents."
+        source_refs: ["TS 2.1.3", "CL 8a", "RA 7a"]
+      - id: vent_no_turbine
+        title: "No turbine (whirlybird) vents"
+        level: essential
+        requirement: "Turbine vents (whirlybird) are not allowed."
+        visual_cues:
+          - "Spherical rotating metal vents with curved vanes on the roof."
+        measurement_hints: []
+        exceptions: []
+        remediation: "Replace turbine vents with ember-resistant static roof vents."
+        photo_verifiable: "yes"
+        evidence_needed: "Photos of the roof showing all roof vents."
+        source_refs: ["TS 2.1.3"]
+      - id: vent_forced_air
+        title: "Dryer / central vacuum vents have functional louver or flap"
+        level: essential
+        requirement: "Forced-air vents (dryer, central vacuum) have a functional louver or flap (no mesh), kept clear of lint."
+        visual_cues:
+          - "Louvered or flapper hood that closes; stuck-open, broken or missing flap; lint buildup; mesh installed on dryer vent (fire hazard)."
+        measurement_hints: []
+        exceptions: []
+        remediation: "Install a functional louvered/flapper dryer vent hood; remove any mesh; clean lint."
+        photo_verifiable: "yes"
+        evidence_needed: "Close-up of dryer and other exhaust vent hoods."
+        source_refs: ["TS 2.1.3", "CL 8b", "RA 7b"]
+      - id: vent_foundation_trim
+        title: "Foundation vent frame within 6 in of grade noncombustible"
+        level: essential
+        requirement: "The portion of a foundation vent's frame/trim within 6 in above the ground or deck is noncombustible."
+        visual_cues:
+          - "Wood trim around crawl-space vents near the ground."
+        measurement_hints:
+          - "6 in is ~2 brick courses or a little less than one CMU course."
+        exceptions: []
+        remediation: "Replace the lower trim with metal or masonry."
+        photo_verifiable: "yes"
+        evidence_needed: "Close-up of foundation vents."
+        source_refs: ["TS 2.1.3"]
+      - id: vent_forced_air_nc
+        title: "Forced-air vent hoods noncombustible (Enhanced)"
+        level: enhanced
+        requirement: "Dryer/central vacuum vent hoods made of noncombustible material (metal), in addition to a functional louver/flap."
+        visual_cues:
+          - "White/beige plastic vent hoods vs. metal hoods."
+        measurement_hints: []
+        exceptions: []
+        remediation: "Replace plastic vent hoods with metal louvered/flapper hoods."
+        photo_verifiable: "yes"
+        evidence_needed: "Close-up of each exhaust vent hood."
+        source_refs: ["TS 3.1.3", "CL Enhanced 4"]
+
+  # ------------------------------------------------------------------ 6 IN WALL BASE
+  - id: wall_base_6in
+    name: "6-inch vertical noncombustible wall base"
+    description: >-
+      At least 6 in of noncombustible material at the base of all exterior walls, measured from grade and
+      from any horizontal surface (decks, patios); also at the base of combustible deck posts and stairs.
+    photo_guidance: "Close-to-medium photos of the base of each wall, including where walls meet decks/patios, with something for scale."
+    items:
+      - id: wb_grade
+        title: "6 in noncombustible above grade"
+        level: essential
+        requirement: >-
+          Bottom 6 in of every exterior wall, measured up from finished grade, is noncombustible: exposed
+          concrete foundation, fiber-cement, brick/stone veneer, stucco or metal flashing.
+        visual_cues:
+          - "Exposed concrete stem wall / painted foundation band between soil/gravel and siding."
+          - "Wood, vinyl or engineered-wood siding (or wood trim) reaching down to within a few inches of soil/mulch."
+          - "Brick, stone or stucco to the ground is compliant."
+        measurement_hints:
+          - "6 in ~ two brick courses, ~3/4 of a CMU course, about one hand-length, or roughly one lap-siding board exposure."
+          - "Be practical: clearly more than ~6 in of concrete/stucco/masonry is compliant; obviously ~2-4 in is not; borderline is needs_changes with lower confidence."
+        exceptions: []
+        remediation: "Lower the grade, or add metal flashing / fiber-cement / masonry so the bottom 6 in of wall is noncombustible."
+        photo_verifiable: "yes"
+        evidence_needed: "Photos of the base of each wall."
+        source_refs: ["TS 2.1.4", "CL 7a", "RA 8a"]
+      - id: wb_horizontal_surfaces
+        title: "6 in noncombustible above decks and patios"
+        level: essential
+        requirement: >-
+          Where an attached deck, patio or other horizontal surface meets the house, the first 6 in of wall
+          above that surface is noncombustible (e.g., metal flashing, fiber-cement trim).
+        visual_cues:
+          - "Wood/vinyl siding meeting a deck or patio surface with no flashing or noncombustible band."
+        measurement_hints:
+          - "Compare to deck board width (~5.5 in) or a step riser (~7 in)."
+        exceptions:
+          - "Not applicable if no attached decks/patios meet a combustible wall."
+        remediation: "Install 6 in of metal flashing or fiber-cement at the wall base above the deck/patio surface."
+        photo_verifiable: "yes"
+        evidence_needed: "Photos where decks/patios meet the house."
+        source_refs: ["TS 2.1.4", "CL 7a", "CL 3d", "RA 8a"]
+
+  # ------------------------------------------------------------------ DECKS
+  - id: decks
+    name: "Attached and detached decks, patios and stairs"
+    description: >-
+      Combustible decks, patios and stairs are part of the building footprint: own 0-5 ft zone from the
+      outermost posts, walking surfaces kept clean, underdeck area cleared and protected. Detached decks
+      within 30 ft follow the same rules.
+    photo_guidance: "Photos of the top surface, furniture, underneath the deck (all sides), posts, lattice and stairs."
+    items:
+      - id: deck_zone
+        title: "0-5 ft noncombustible zone around deck"
+        level: essential
+        requirement: >-
+          A combustible deck/stairs has its own 0-5 ft noncombustible zone measured from its outermost
+          posts (same requirements as the home's 0-5 ft zone). Fully noncombustible decks/patios measure
+          from the home's walls instead.
+        visual_cues:
+          - "Plants, mulch, shrubs or combustibles within ~5 ft of deck edges/posts or under the deck."
+        measurement_hints:
+          - "Deck boards ~5.5 in wide; joist spacing 16 in; railing height ~36-42 in."
+        exceptions:
+          - "Fully noncombustible patios with no cover are exempt from a separate zone."
+        remediation: "Clear vegetation and combustibles within 5 ft of deck posts and edges."
+        photo_verifiable: "yes"
+        evidence_needed: "Photos of ground around the deck perimeter."
+        source_refs: ["TS 2.1.5.1", "CL 3c"]
+      - id: deck_surface_vegetation
+        title: "Walking surface clear of debris, planters and vines"
+        level: essential
+        requirement: >-
+          Walking surfaces clear of vegetative debris, planter boxes and climbing vines; no woody vegetation
+          (shrubs/trees), regardless of container.
+        visual_cues:
+          - "Leaves/needles between boards; wood planter boxes; vines on railings; potted trees."
+        measurement_hints:
+          - "Potted plant limit: 36 in tall/wide ~ railing height."
+        exceptions:
+          - "Up to 10 noncombustible pots (terra cotta, clay, ceramic) with plants under 36 in tall and wide."
+        remediation: "Sweep debris; remove planter boxes, vines and woody plants; limit to 10 small noncombustible pots."
+        photo_verifiable: "yes"
+        evidence_needed: "Photos of the deck surface."
+        source_refs: ["TS 2.1.5.2", "CL 3e"]
+      - id: deck_furniture
+        title: "Noncombustible-framed furniture"
+        level: essential
+        requirement: >-
+          Furniture on combustible decks and within 5 ft of the home has a noncombustible frame (metal,
+          aluminum, cast iron): chairs, tables, benches, sectionals, swings, hanging chairs.
+        visual_cues:
+          - "Wood Adirondack chairs, plastic/resin chairs, synthetic wicker sectionals, wood picnic tables."
+        measurement_hints: []
+        exceptions:
+          - "Small combustible items (cushions) permitted if moved indoors/30 ft away during Red Flag Warnings."
+        remediation: "Replace combustible furniture with metal-framed furniture."
+        photo_verifiable: "yes"
+        evidence_needed: "Photos of all deck/patio furniture."
+        source_refs: ["TS 2.1.5.2", "CL 3f"]
+      - id: deck_combustible_items
+        title: "No combustible items on deck"
+        level: essential
+        requirement: >-
+          Remove combustible items: sheds, saunas, storage containers, privacy dividers, artificial turf,
+          large rugs, plastic covers, hanging lamps, window AC units, drapes, shade screens, plastic rain
+          barrels, wine barrels, wood planters, retractable shades without noncombustible housing.
+        visual_cues:
+          - "Storage boxes, large outdoor rugs, wood planters, fabric privacy screens, deck boxes."
+        measurement_hints: []
+        exceptions:
+          - "Limited items allowed: door mats, string lights, TVs, speakers, bird feeders, ceiling fans, pet doors/beds, trash bins, toys, pool accessories, decorations, garden hoses, BBQ grills with propane tank and cover."
+        remediation: "Remove or replace combustible items on the deck."
+        photo_verifiable: "yes"
+        evidence_needed: "Photos of the full deck surface."
+        source_refs: ["TS 2.1.5.2", "CL 3g"]
+      - id: deck_underneath
+        title: "Underneath elevated deck: cleared, no storage"
+        level: essential
+        requirement: >-
+          Under elevated decks: all vegetation and combustible groundcover removed to bare mineral soil
+          (gravel, pavers, rock permitted); nothing stored underneath.
+        visual_cues:
+          - "Weeds, grass, mulch, leaves, firewood, lumber, tools or bins under the deck."
+        measurement_hints: []
+        exceptions:
+          - "An open outdoor living area under the deck is allowed if it meets the walking-surface rules."
+        remediation: "Clear all vegetation/debris and stored items from under the deck."
+        photo_verifiable: "yes"
+        evidence_needed: "Photos under the deck from multiple sides."
+        source_refs: ["TS 2.1.5.4", "CL 3h"]
+      - id: deck_posts_6in
+        title: "6 in noncombustible at base of posts, supports and stairs"
+        level: essential
+        requirement: >-
+          At least 6 in of noncombustible material (metal flashing, fiber-cement, masonry, stucco) at the
+          base of all combustible deck posts, supporting walls and stairs, measured from grade. Concrete
+          piers/footings raising wood posts 6 in above grade satisfy this.
+        visual_cues:
+          - "Wood posts going directly into soil/gravel vs. posts on raised concrete piers or wrapped with metal at the base."
+          - "Wood stair stringers touching the ground."
+        measurement_hints:
+          - "Compare pier height to a 4x4 post (3.5 in) or 6x6 post (5.5 in) width."
+        exceptions: []
+        remediation: "Wrap the bottom 6 in of posts/stringers with metal flashing or set on 6 in concrete piers."
+        photo_verifiable: "yes"
+        evidence_needed: "Close-up of post bases and stair bases."
+        source_refs: ["TS 2.1.5.4", "TS 2.1.4", "CL 3i"]
+      - id: deck_lattice
+        title: "Combustible lattice removed from bottom 6 in"
+        level: essential
+        requirement: >-
+          Combustible (wood/plastic) lattice removed from at least the bottom 6 in or replaced with
+          noncombustible material; noncombustible mesh, if used, installed on the outside of lattice.
+        visual_cues:
+          - "Wood/vinyl lattice skirting reaching the ground."
+        measurement_hints: []
+        exceptions:
+          - "Not applicable if there is no lattice."
+        remediation: "Cut lattice back 6 in above grade or replace with metal."
+        photo_verifiable: "yes"
+        evidence_needed: "Photo of deck skirting."
+        source_refs: ["TS 2.1.5.4", "CL 3i"]
+      - id: deck_low_mesh
+        title: "Low decks (4 ft or less) enclosed with 1/8 in mesh"
+        level: essential
+        requirement: >-
+          Decks whose walking surface is 4 ft or less above the ground at any point are enclosed around the
+          outer edge, from walking surface to ground, with noncombustible corrosion-resistant mesh with
+          openings no larger than 1/8 in.
+        visual_cues:
+          - "Open gap under a low deck; metal mesh/screen skirting; mesh behind lattice."
+        measurement_hints:
+          - "4 ft ~ railing top (~3 ft) plus a bit; or ~6 stair risers."
+        exceptions:
+          - "Not applicable to decks higher than 4 ft everywhere or to on-grade patios."
+        remediation: "Enclose the deck perimeter with 1/8 in corrosion-resistant metal mesh."
+        photo_verifiable: "partial"
+        evidence_needed: "Photos of the deck perimeter and a close-up of the mesh."
+        source_refs: ["TS 2.1.5.4", "CL 4a (deck note)"]
+      - id: deck_enhanced_construction
+        title: "Deck noncombustible construction or retrofit (Enhanced)"
+        level: enhanced
+        requirement: >-
+          Option 1: all deck components (posts, joists, railings, stairs, walking surface) noncombustible.
+          Option 2 (retrofit): solid noncombustible walking surface with no gaps (metal, lightweight
+          concrete, tile/pavers); railings within 5 ft of the home noncombustible including the attachment;
+          6 in noncombustible at post bases; no combustible lattice or supporting walls; low decks enclosed
+          with 1/8 in mesh.
+        visual_cues:
+          - "Wood or composite decking boards with gaps = not compliant; concrete/tile/metal solid surface = compliant."
+          - "Wood railings near the house."
+        measurement_hints: []
+        exceptions: []
+        remediation: "Replace the walking surface with solid noncombustible material and railings within 5 ft with metal, or rebuild fully noncombustible."
+        photo_verifiable: "partial"
+        evidence_needed: "Photos of deck surface, railings and framing."
+        source_refs: ["TS 3.1.8.1", "CL Enhanced 8"]
+      - id: deck_enhanced_stairs
+        title: "Deck stairs noncombustible treads/risers (Enhanced)"
+        level: enhanced
+        requirement: >-
+          Stairs attached to a retrofitted deck: 6 in noncombustible at the base; solid noncombustible
+          treads; risers, where present, solid and noncombustible. Stairs wider than 4 ft, 4 ft or less high
+          and open underneath: enclosed with 1/8 in mesh and closed risers.
+        visual_cues:
+          - "Wood/composite treads, open risers on wide low stairs."
+        measurement_hints: []
+        exceptions: []
+        remediation: "Replace treads/risers with metal or concrete; add base protection and mesh enclosure."
+        photo_verifiable: "partial"
+        evidence_needed: "Photos of stairs from the side and front."
+        source_refs: ["TS 3.1.8.1", "CL Enhanced 8"]
+
+  # ------------------------------------------------------------------ OVERHEAD STRUCTURES
+  - id: overhead_structures
+    name: "Overhead structures (covered porches, pergolas, carports, gazebos)"
+    description: "Attached or detached overhead structures within 30 ft of the home."
+    photo_guidance: "Photos of each overhead structure showing the roof/slats, posts at the base, and surroundings."
+    items:
+      - id: oh_roof_cover
+        title: "Class A cover or sparse slats (15% max)"
+        level: essential
+        requirement: >-
+          Either a solid Class A roof covering, or combustible slats (pergola) covering no more than 15% of
+          the overhead area. Fabric shades, wood roofs and plastic corrugated panels not permitted.
+        visual_cues:
+          - "Pergola slat density: 2x boards on edge spaced ~1 ft apart ~= 15%; dense slats, lattice tops or shade cloth fail."
+          - "Polycarbonate/plastic corrugated roof panels fail."
+        measurement_hints:
+          - "A 2x6 on edge is 1.5 in wide; 1.5 in per ~10 in spacing = 15%."
+        exceptions: []
+        remediation: "Remove slats to 15% coverage or replace the cover with a Class A roof; remove fabric shades."
+        photo_verifiable: "partial"
+        evidence_needed: "Photo looking up at the structure's roof/slats."
+        source_refs: ["TS 2.1.5.3", "CL 3b"]
+      - id: oh_setback
+        title: "Detached combustible pergola/gazebo setback"
+        level: essential
+        requirement: >-
+          A detached combustible overhead structure (e.g., pergola, gazebo, also on an attached deck) is at
+          least 10 ft from all exterior walls. Fully noncombustible structures have no setback.
+        visual_cues:
+          - "Freestanding wood pergola/gazebo close to the house."
+        measurement_hints:
+          - "10 ft ~ single-story wall height."
+        exceptions:
+          - "Attached pergolas and fully noncombustible (metal) structures."
+        remediation: "Relocate to 10 ft away or rebuild in noncombustible materials."
+        photo_verifiable: "partial"
+        evidence_needed: "Wide photo showing the structure and the house."
+        source_refs: ["TS 2.1.5.3", "CL 3a"]
+      - id: oh_posts_6in
+        title: "6 in noncombustible at base of posts"
+        level: essential
+        requirement: "Combustible posts have at least 6 in of noncombustible material at their base above grade and above any deck/patio."
+        visual_cues:
+          - "Wood posts directly on soil, mulch or deck boards; metal post bases/brackets raising posts."
+        measurement_hints: []
+        exceptions: []
+        remediation: "Wrap post bases with 6 in of metal flashing/fiber-cement or set on raised bases."
+        photo_verifiable: "yes"
+        evidence_needed: "Close-up of each post base."
+        source_refs: ["TS 2.1.5.3", "CL 3d"]
+      - id: oh_free_of_combustibles
+        title: "No vegetation, curtains, drapes, shade screens; carports enclosed/no storage"
+        level: essential
+        requirement: >-
+          Free of vegetation (vines), curtains, drapes and shade screens. Carports: no combustible storage;
+          open carports with exposed combustible interior walls must be enclosed; carports need 6 in base
+          and their own 0-5 ft zone.
+        visual_cues:
+          - "Vines on pergola, fabric curtains, shade cloth; stored items in carport; exposed wood framing in open carport."
+        measurement_hints: []
+        exceptions:
+          - "Shade screens retracting into noncombustible housing."
+        remediation: "Remove vines/fabrics/stored items; enclose open carports with combustible interior walls."
+        photo_verifiable: "yes"
+        evidence_needed: "Photos of the structure and under it."
+        source_refs: ["TS 2.1.5.3", "TS 2.2.3", "CL 3g"]
+      - id: oh_enhanced_noncombustible
+        title: "Overhead structures fully noncombustible (Enhanced)"
+        level: enhanced
+        requirement: "Attached overhead structures completely noncombustible, meeting the same material requirements as the home."
+        visual_cues:
+          - "Any wood/vinyl framing, slats or posts."
+        measurement_hints: []
+        exceptions: []
+        remediation: "Replace with metal or other noncombustible construction."
+        photo_verifiable: "partial"
+        evidence_needed: "Photos of all components."
+        source_refs: ["TS 3.1.8.2"]
+        supersedes: [oh_roof_cover, oh_posts_6in]
+
+  # ------------------------------------------------------------------ ACCESSORY STRUCTURES
+  - id: accessory_structures
+    name: "Detached ADUs and accessory structures within 30 ft"
+    description: "Sheds, detached garages, greenhouses, playsets, gazebos, ADUs with footprint >= 15 sq ft within 30 ft."
+    photo_guidance: "Wide photos showing each structure and the home, plus photos of each structure's roof, walls, base and surroundings."
+    items:
+      - id: acc_setback_10ft
+        title: "Structures at least 10 ft from the home and each other"
+        level: essential
+        requirement: >-
+          Structures >= 15 sq ft within 30 ft are at least 10 ft from the building/attachments and at least
+          10 ft from each other; their 0-5 ft zones must not overlap with the home's or others' zones.
+        visual_cues:
+          - "Shed or playset close to the house, deck or another structure."
+        measurement_hints:
+          - "A 3x5 ft shed is the 15 sq ft threshold; a typical garden shed is 8x10 ft."
+        exceptions:
+          - "Attached combustible decks/pergolas and fully noncombustible metal pergolas are exempt from separation."
+        remediation: "Relocate structures to at least 10 ft from the home and each other (or beyond 30 ft)."
+        photo_verifiable: "partial"
+        evidence_needed: "Wide photo showing distances."
+        source_refs: ["TS 2.2.3", "CL 3a"]
+      - id: acc_building_requirements
+        title: "Structures meet building-feature requirements"
+        level: essential
+        requirement: >-
+          Each structure meets the home's requirements: Class A roof, noncombustible gutters, protected
+          vents, 6 in noncombustible wall base, and its own 0-5 ft noncombustible zone (including beneath
+          elevated structures).
+        visual_cues:
+          - "Shed roof material, plastic sheds, vegetation around/under structure, wood siding to the ground."
+        measurement_hints: []
+        exceptions: []
+        remediation: "Upgrade the structure (roof, base, vents) and clear its 0-5 ft zone."
+        photo_verifiable: "partial"
+        evidence_needed: "Photos of each side of the structure."
+        source_refs: ["TS 2.2.3", "CL 3b", "CL 3c", "CL 3d"]
+      - id: acc_count
+        title: "No more than 3 structures within 30 ft"
+        level: essential
+        requirement: "No more than 3 total ADUs and accessory structures within 30 ft."
+        visual_cues:
+          - "Count sheds, detached garages, playsets, greenhouses, gazebos within 30 ft."
+        measurement_hints: []
+        exceptions: []
+        remediation: "Remove or relocate structures beyond 30 ft."
+        photo_verifiable: "partial"
+        evidence_needed: "Wide-angle photos of the full 30 ft zone."
+        source_refs: ["TS 2.2.3", "CL 3a"]
+      - id: acc_enhanced_30ft
+        title: "No structures >= 15 sq ft within 30 ft (Enhanced)"
+        level: enhanced
+        requirement: "All detached ADUs and accessory structures with footprint >= 15 sq ft are at least 30 ft from the home and attachments."
+        visual_cues:
+          - "Any shed, playset, detached garage, pergola, greenhouse within ~30 ft."
+        measurement_hints:
+          - "30 ft ~ 2 car lengths or 3 stories."
+        exceptions: []
+        remediation: "Relocate or remove structures to at least 30 ft from the home."
+        photo_verifiable: "partial"
+        evidence_needed: "Wide photos showing structures and the home."
+        source_refs: ["TS 3.2.2", "CL Enhanced 9"]
+        supersedes: [acc_setback_10ft, acc_count]
+
+  # ------------------------------------------------------------------ FENCES (ENHANCED)
+  - id: fences
+    name: "Back-to-back combustible fencing (Enhanced)"
+    description: "No parallel combustible fences closer than 5 ft apart within 5-30 ft."
+    photo_guidance: "Photos along property-line fences showing any adjacent neighbor fence."
+    items:
+      - id: fence_parallel
+        title: "No back-to-back combustible fences"
+        level: enhanced
+        requirement: "Separate combustible fences running parallel and closer than 5 ft apart are not permitted within 30 ft."
+        visual_cues:
+          - "Two wood/vinyl fences side by side with a narrow gap."
+        measurement_hints: []
+        exceptions:
+          - "Allowed if one or both fences are noncombustible (metal, concrete)."
+        remediation: "Remove one fence or replace one with noncombustible material (may need neighbor coordination)."
+        photo_verifiable: "yes"
+        evidence_needed: "Photos along fence lines."
+        source_refs: ["TS 3.2.1", "CL Enhanced 10"]
+
+  # ------------------------------------------------------------------ EAVES (ENHANCED)
+  - id: eaves_soffits
+    name: "Eaves and soffits (Enhanced)"
+    description: "Eaves enclosed (soffited) with noncombustible material, including outlookers, fascia and decorative features."
+    photo_guidance: "Photos looking up at the eaves/soffits on each side, including gable ends and fascia."
+    items:
+      - id: eave_enclosed_nc
+        title: "Eaves enclosed with noncombustible material"
+        level: enhanced
+        requirement: >-
+          Eaves enclosed (soffited) with noncombustible material (fiber-cement, stucco, metal), inclusive of
+          outlookers, fascia boards and decorative features. Soffit vents meet the vent requirements.
+        visual_cues:
+          - "Open eaves with exposed rafter tails; wood/vinyl soffit panels; wood fascia vs. metal-clad fascia; stucco or fiber-cement soffits."
+        measurement_hints: []
+        exceptions:
+          - "Decorative solid wood members >= 2 in actual thickness on noncombustible cladding with capped tops may be allowed (see eave_decorative_members)."
+        remediation: "Enclose eaves with fiber-cement/stucco/metal soffits and clad fascia with metal."
+        photo_verifiable: "partial"
+        evidence_needed: "Photos of soffits and fascia on all sides."
+        source_refs: ["TS 3.1.2", "CL Enhanced 1"]
+      - id: eave_decorative_members
+        title: "Decorative gable/eave framing members"
+        level: enhanced
+        requirement: >-
+          Exposed decorative outlookers, rafter tails, brackets, corbels or beams are allowed only if solid
+          wood/mass timber >= 2 in actual thickness (nominal 2x lumber does not qualify), attached only to
+          noncombustible cladding, with noncombustible caps on upward-facing surfaces, no concealed cavities,
+          and not part of a deck/pergola/trellis. Foam, hollow box beams and plastic/composite members
+          excluded.
+        visual_cues:
+          - "Exposed rafter tails or brackets; thickness vs. 2x lumber; metal caps on top; cladding they attach to."
+        measurement_hints:
+          - "Nominal 2x lumber is 1.5 in actual - too thin; 4x members (3.5 in) qualify on thickness."
+        exceptions:
+          - "Not applicable if no exposed decorative members."
+        remediation: "Remove or replace with noncombustible members, or add caps and provide plans/field verification."
+        photo_verifiable: "partial"
+        evidence_needed: "Close-up photos of members; approved plans or field verification of solid >= 2 in members."
+        source_refs: ["TB-2026-01"]
+
+  # ------------------------------------------------------------------ WALLS (ENHANCED)
+  - id: exterior_walls
+    name: "Exterior wall covering and shutters (Enhanced)"
+    description: "All exterior wall coverings, columns, beams, decorative features and shutters noncombustible."
+    photo_guidance: "Photos of siding on every side, close-ups of siding material, columns, trim and shutters."
+    items:
+      - id: wall_nc_covering
+        title: "Noncombustible exterior wall covering"
+        level: enhanced
+        requirement: >-
+          All exterior wall covering noncombustible (metal, fiber-cement, masonry veneer, stucco, brick,
+          concrete), including external columns, beams and decorative features. Vinyl, wood siding (lap,
+          shake, shingle), engineered wood and any wood-based product are not permitted, even if treated.
+        visual_cues:
+          - "Fiber-cement: uniform embossed grain, crisp straight edges, painted. Vinyl: J-channels, loose overlapping laps, slightly wavy. Wood: knots, grain, checking, end splits. Engineered wood: swollen edges, embossed grain."
+          - "Wood columns, beams, trim or gable accents."
+        measurement_hints: []
+        exceptions:
+          - "Stucco-coated foam architectural features may be accepted under TB-2026-02 (see wall_shutters_features)."
+        remediation: "Replace combustible siding/trim/columns with fiber-cement, stucco, masonry or metal."
+        photo_verifiable: "partial"
+        evidence_needed: "Close-up of siding on each wall type; product documentation if fiber-cement vs. engineered wood is unclear."
+        source_refs: ["TS 3.1.4", "CL Enhanced 7a"]
+      - id: wall_shutters_features
+        title: "Noncombustible shutters and architectural features"
+        level: enhanced
+        requirement: >-
+          All shutters (decorative and operable) have all exposed surfaces noncombustible. Stucco-coated foam
+          shutters/features may be accepted if fully coated, isolated, >= 6 in above horizontal surfaces,
+          separated from eaves by noncombustible wall, and tested per ASTM E2707 / SFM 12-7A-1.
+        visual_cues:
+          - "Vinyl/plastic or wood shutters; foam trim or cornice bands."
+        measurement_hints: []
+        exceptions:
+          - "Not applicable if there are no shutters or foam features."
+          - "Continuous foam, EIFS, foam bands/cornices and exposed foam are never accepted."
+        remediation: "Remove or replace shutters with metal/fiber-cement; document foam feature testing."
+        photo_verifiable: "partial"
+        evidence_needed: "Close-up of shutters/features; test documentation for coated foam."
+        source_refs: ["TS 3.1.4", "CL Enhanced 7b", "TB-2026-02"]
+      - id: wall_underfloor_projections
+        title: "Underfloor and building projections covered"
+        level: enhanced
+        requirement: >-
+          Underside of projections (bay windows, balconies, cantilevers) and homes on piers have a
+          noncombustible covering on the exposed underside or are enclosed to the ground with noncombustible
+          wall covering.
+        visual_cues:
+          - "Exposed wood joists under bay windows, cantilevered floors, balconies or raised homes."
+        measurement_hints: []
+        exceptions:
+          - "Not applicable if no projections or raised floors."
+        remediation: "Cover the underside with fiber-cement/metal or enclose to the ground."
+        photo_verifiable: "yes"
+        evidence_needed: "Photos looking up under projections."
+        source_refs: ["TS 3.1.7", "CL Enhanced 7c"]
+
+  # ------------------------------------------------------------------ WINDOWS (ENHANCED)
+  - id: windows
+    name: "Exterior glass: windows and skylights (Enhanced)"
+    description: "Windows, skylights and glazed door openings are dual-pane tempered, 20-min fire rated or glass block."
+    photo_guidance: "Close-up photos of the glass corner showing the tempered etching (bug) on each pane, for each window type; skylights from roof and inside."
+    items:
+      - id: window_glazing
+        title: "Dual-pane tempered (or rated / glass block) windows"
+        level: enhanced
+        requirement: >-
+          All exterior windows are multi-pane with at least two tempered panes (etched mark visible for both
+          panes), or 20-minute fire-rated glass (NFPA 257 / UL 9), or glass block.
+        visual_cues:
+          - "Tempered etch/bug in a glass corner; reflections showing two panes; single-pane wood windows."
+        measurement_hints: []
+        exceptions: []
+        remediation: "Replace windows with dual-pane tempered glass units."
+        photo_verifiable: "partial"
+        evidence_needed: "Close-up of the corner etching for each pane (or window schedule/invoice)."
+        source_refs: ["TS 3.1.5", "CL Enhanced 5"]
+      - id: window_skylights
+        title: "Skylights tempered/laminated; operable skylights screened"
+        level: enhanced
+        requirement: >-
+          Skylights multi-pane with two tempered panes, or tempered outer + laminated inner pane; plastic
+          dome skylights not permitted; operable skylights protected with 1/8 in noncombustible mesh.
+        visual_cues:
+          - "Bubble/dome plastic skylights on the roof; flat glass skylights."
+        measurement_hints: []
+        exceptions:
+          - "Not applicable if no skylights."
+        remediation: "Replace plastic domes with flat tempered/laminated glass skylights; screen operable ones."
+        photo_verifiable: "partial"
+        evidence_needed: "Roof photos of skylights; product label."
+        source_refs: ["TS 3.1.5", "CL Enhanced 2"]
+
+  # ------------------------------------------------------------------ DOORS (ENHANCED)
+  - id: doors
+    name: "Exterior doors (Enhanced)"
+    description: "Exterior doors noncombustible, solid-core wood >= 1-3/4 in, 20-min rated, or protected by a noncombustible storm door; noncombustible threshold; glazing compliant."
+    photo_guidance: "Photos of each exterior door (outside face, edge for thickness, threshold, any glass etching), including garage doors."
+    items:
+      - id: door_construction
+        title: "Door construction"
+        level: enhanced
+        requirement: >-
+          Each exterior door is noncombustible (steel/fiberglass-clad steel), solid-core wood at least
+          1-3/4 in thick, 20-minute fire rated (NFPA 252 / UL 10B / 10C), or has a noncombustible storm door
+          as the outermost door.
+        visual_cues:
+          - "Steel door (magnet test, dents) vs. hollow-core or panel wood; vinyl/wood sliders; metal storm door in front."
+        measurement_hints:
+          - "1-3/4 in is the standard exterior door thickness; interior doors are 1-3/8 in."
+        exceptions:
+          - "Garage doors may have single-pane tempered glass or no glass."
+        remediation: "Replace with a metal/rated/solid-core door or add a noncombustible storm door."
+        photo_verifiable: "partial"
+        evidence_needed: "Photos of each door face and edge; label for rated doors."
+        source_refs: ["TS 3.1.6", "CL Enhanced 6"]
+      - id: door_threshold
+        title: "Noncombustible threshold"
+        level: enhanced
+        requirement: "Exterior door frames have a noncombustible threshold (e.g., aluminum)."
+        visual_cues:
+          - "Aluminum/metal threshold vs. wood sill."
+        measurement_hints: []
+        exceptions: []
+        remediation: "Install a metal threshold."
+        photo_verifiable: "yes"
+        evidence_needed: "Close-up of each threshold."
+        source_refs: ["TS 3.1.6", "CL Enhanced 6"]
+      - id: door_glazing
+        title: "Glass in doors meets exterior-glass rules"
+        level: enhanced
+        requirement: "Windows in doors and glazed doors (sliders, French doors) have dual tempered panes or rated glass."
+        visual_cues:
+          - "Tempered etching on both panes of door glass."
+        measurement_hints: []
+        exceptions:
+          - "Garage doors may have a single tempered pane or be solid."
+          - "Not applicable for doors without glass."
+        remediation: "Replace door glazing with dual tempered panes."
+        photo_verifiable: "partial"
+        evidence_needed: "Close-up of door glass etching."
+        source_refs: ["TS 3.1.6", "TS 3.1.5", "CL Enhanced 6"]
