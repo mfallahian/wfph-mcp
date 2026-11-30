@@ -197,6 +197,7 @@ areas:
           iron, concrete, masonry, stone). Wood, vinyl, composite and fire-rated coatings are not permitted.
         visual_cues:
           - "Wood or vinyl fence/gate that attaches to or comes within ~5 ft of the house (the first 5 ft of fence from the wall)."
+          - "A side-yard fence running parallel to the house less than ~5 ft from the wall is inside the zone."
           - "Timber/railroad-tie retaining walls near the house."
           - "Metal gate or a 5 ft metal transition section where the fence meets the house is compliant."
         measurement_hints:
@@ -229,6 +230,8 @@ areas:
           shade screens and retractable shade screens without noncombustible housing.
         visual_cues:
           - "Wood/plastic furniture, wood planter boxes, storage bins, firewood, wood piles, plastic sheds, tarps, large rugs next to the house."
+          - "Metal/aluminum/cast-iron framed furniture (even with fabric/sling seats or cushions) counts as noncombustible-framed and is allowed."
+          - "Status: movable items that just need relocating or replacing (chairs, planters, bins, rugs) -> needs_changes; fixed items (sheds, saunas, built-in planters) -> non_compliant."
         measurement_hints: []
         exceptions:
           - "Permitted in limited numbers: door mats, string lights, TVs, speakers, bird feeders, pet doors/beds, trash/recycle bins, kids' toys, pool pumps/accessories, garden hoses, BBQ grills with propane tank and cover, HVAC units, plastic downspout extensions, retractable shade screens with noncombustible housing, solar battery enclosures, irrigation valves."
@@ -551,6 +554,8 @@ areas:
           - "Fine metal mesh (very small openings) behind the louvers vs. 1/4 in hardware cloth or no screen."
           - "Brand-name ember vents (e.g., baffle/honeycomb designs)."
           - "Plastic vents or plastic screens."
+          - "Mesh behind louvers is often invisible in distant or oblique photos: no visible mesh is NOT proof of no mesh (ask for a close-up)."
+          - "Only clearly open, unscreened openings (you can see into the cavity) or clearly coarse mesh are non-compliant from photos."
         measurement_hints:
           - "1/8 in mesh: openings about the thickness of two stacked pennies; 1/4 in hardware cloth openings look ~twice as big and a pencil tip passes."
           - "Compare mesh openings to the vent's screw heads (~1/4 in)."

@@ -1,0 +1,20 @@
+# Example eval cases. Labels here are illustrative placeholders: replace with evaluator-confirmed
+# ground truth before using results to set thresholds. Local paths need WFPH_ALLOW_LOCAL_FILES=true and
+# WFPH_LOCAL_FILES_ROOT pointing at (a parent of) example_data/.
+- id: wfp24003810-roof
+  area_id: roof
+  level: essential
+  photos:
+    - "example_data/WFP24003810/Roof Cover Material Photos/01 Roof Cover Material Photos.jpg"
+    - "example_data/WFP24003810/Roof Cover Material Photos/10 Roof Cover Material Photos.jpg"
+  expected:
+    roof_single_ply: not_applicable
+    roof_debris: compliant
+- id: wfp24003810-wall-base
+  area_id: wall_base_6in
+  level: essential
+  photos:
+    - "example_data/WFP24003810/Six Inch Vertical Photos/01 Six Inch Vertical Photos.jpg"
+    - "example_data/WFP24003810/Six Inch Vertical Photos/05 Six Inch Vertical Photos.jpg"
+  expected:
+    wb_grade: compliant

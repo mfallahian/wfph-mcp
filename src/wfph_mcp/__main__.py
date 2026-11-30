@@ -23,6 +23,8 @@ def main(argv: list[str] | None = None) -> None:
         level=settings.log_level.upper(),
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
     )
+    # httpx logs full request URLs at INFO, which may include signed-URL tokens.
+    logging.getLogger("httpx").setLevel(logging.WARNING)
 
     from .server import create_server
 

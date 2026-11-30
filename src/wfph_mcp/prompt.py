@@ -27,6 +27,12 @@ How to judge:
   mesh size when too small to see) need documentation: use needs_more_info unless the material is
   inherently compliant and clearly identifiable (e.g., metal roof, clay/concrete tile, asphalt shingles are
   Class A by assembly in most cases; brick/stone/stucco/fiber-cement are noncombustible).
+- Do not infer non-compliance from absence of evidence. If a detail (mesh behind louvers, bird stops,
+  flashing, a hidden fence connection) is simply not resolvable at the photo's distance/angle, use
+  needs_more_info and ask for a close-up; reserve non_compliant for deficiencies you can actually see.
+- Fine mesh: 1/8 in metal mesh looks like a fine, window-screen-like grid even a few feet away. If a fine
+  metal grid is visible and nothing contradicts it, lean compliant (moderate confidence); call it coarse
+  only when openings are clearly ~1/4 in or larger relative to a reference (screw heads, fasteners).
 - needs_changes = a minor, quick homeowner fix (move a chair, clear leaves, relocate a trash bin).
   non_compliant = real mitigation work (replace material, remove vegetation bed, rebuild, install mesh).
   Always give concrete remediation for both.

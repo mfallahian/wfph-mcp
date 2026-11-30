@@ -160,3 +160,5 @@ dmypy.json
 organized_images/
 annotations/
 example_data/
+eval/results/
+.env
