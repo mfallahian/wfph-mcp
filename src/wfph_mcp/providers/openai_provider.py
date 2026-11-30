@@ -31,7 +31,9 @@ class OpenAIVisionProvider:
         for i, img in enumerate(request.images):
             label = request.image_labels[i] if i < len(request.image_labels) else f"Photo {i + 1}"
             content.append({"type": "input_text", "text": label})
-            content.append({"type": "input_image", "image_url": img.data_url, "detail": self.settings.image_detail})
+            content.append(
+                {"type": "input_image", "image_url": img.data_url, "detail": self.settings.image_detail}
+            )
         return [
             {"role": "system", "content": request.system_prompt},
             {"role": "user", "content": content},
@@ -56,15 +58,18 @@ class OpenAIVisionProvider:
 
         parsed = getattr(resp, "output_parsed", None)
         if parsed is None:
-            raise ProviderError("OpenAI returned no parsed structured output (refusal or incomplete response)")
+            raise ProviderError(
+                "OpenAI returned no parsed structured output (refusal or incomplete response)"
+            )
         u = getattr(resp, "usage", None)
         usage = Usage(
             input_tokens=getattr(u, "input_tokens", 0) or 0,
             output_tokens=getattr(u, "output_tokens", 0) or 0,
             total_tokens=getattr(u, "total_tokens", 0) or 0,
         )
-        return VisionResult(response=parsed, model=getattr(resp, "model", s.openai_model), usage=usage,
-                            latency_ms=latency_ms)
+        return VisionResult(
+            response=parsed, model=getattr(resp, "model", s.openai_model), usage=usage, latency_ms=latency_ms
+        )
 
 
 def _safe_msg(e: Exception) -> str:

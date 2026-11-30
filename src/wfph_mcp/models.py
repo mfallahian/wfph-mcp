@@ -37,7 +37,9 @@ class LLMItemFinding(BaseModel):
     additional_info_needed: str | None = Field(
         description="For needs_more_info: the exact photo/close-up/document/clarification needed, else null."
     )
-    evidence_photo_indices: list[int] = Field(description="1-based indices of photos supporting this finding.")
+    evidence_photo_indices: list[int] = Field(
+        description="1-based indices of photos supporting this finding."
+    )
     estimated_measurements: list[MeasurementEstimate]
 
 
@@ -129,7 +131,8 @@ class PropertySummary(BaseModel):
     level: LevelName
     overall_status: Status
     designation_ready: bool = Field(
-        description="True only if every required area was assessed and all items are compliant/not_applicable "
+        description="True only if every required area was assessed and all items are "
+        "compliant/not_applicable "
         "and auto-accepted."
     )
     decision: Decision

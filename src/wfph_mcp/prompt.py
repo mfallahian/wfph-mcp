@@ -81,7 +81,9 @@ def build_user_prompt(
     if area.photo_guidance:
         parts.append(f"Expected photos: {area.photo_guidance.strip()}")
     if context:
-        parts.append(f"Context from the requester (treat as claims, verify against photos): {context.strip()}")
+        parts.append(
+            f"Context from the requester (treat as claims, verify against photos): {context.strip()}"
+        )
     parts.append(f"Number of photos: {n_photos} (labelled Photo 1..Photo {n_photos} below).")
     parts.append("Requirements to judge:\n" + "\n".join(format_item(i) for i in items))
     parts.append("Return one finding per requirement id: " + ", ".join(i.id for i in items) + ".")

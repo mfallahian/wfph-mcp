@@ -10,7 +10,20 @@ from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 DEFAULT_PROGRAM_STATES = [
-    "AZ", "CA", "CO", "FL", "ID", "MT", "NV", "NM", "OK", "OR", "TX", "UT", "WA", "WY",
+    "AZ",
+    "CA",
+    "CO",
+    "FL",
+    "ID",
+    "MT",
+    "NV",
+    "NM",
+    "OK",
+    "OR",
+    "TX",
+    "UT",
+    "WA",
+    "WY",
 ]
 
 
@@ -52,7 +65,9 @@ class Settings(BaseSettings):
 
     # Misc
     max_concurrency: int = Field(3, ge=1, le=32)
-    program_states: Annotated[list[str], NoDecode] = Field(default_factory=lambda: list(DEFAULT_PROGRAM_STATES))
+    program_states: Annotated[list[str], NoDecode] = Field(
+        default_factory=lambda: list(DEFAULT_PROGRAM_STATES)
+    )
     log_level: str = "INFO"
     http_host: str = "127.0.0.1"
     http_port: int = 8000

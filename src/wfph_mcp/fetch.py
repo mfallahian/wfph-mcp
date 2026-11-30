@@ -48,7 +48,9 @@ def _host_allowed(host: str, allowed: list[str]) -> bool:
     if not allowed:
         return True
     host = host.lower().rstrip(".")
-    return any(host == a or (a.startswith(".") and host.endswith(a)) or host.endswith("." + a) for a in allowed)
+    return any(
+        host == a or (a.startswith(".") and host.endswith(a)) or host.endswith("." + a) for a in allowed
+    )
 
 
 class PhotoFetcher:
@@ -76,7 +78,9 @@ class PhotoFetcher:
     def _read_local(self, ref: str) -> bytes:
         s = self.settings
         if not s.allow_local_files or s.local_files_root is None:
-            raise FetchError("local file paths are disabled (set WFPH_ALLOW_LOCAL_FILES=true and WFPH_LOCAL_FILES_ROOT)")
+            raise FetchError(
+                "local file paths are disabled (set WFPH_ALLOW_LOCAL_FILES=true and WFPH_LOCAL_FILES_ROOT)"
+            )
         if ref.startswith("file://"):
             parts = urlsplit(ref)
             if parts.netloc not in ("", "localhost"):

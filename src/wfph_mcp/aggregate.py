@@ -99,72 +99,141 @@ def eligibility_checks(
     if state is None:
         checks.append(EligibilityCheck(check="state", result="unknown", detail="State not provided."))
     elif state.strip().upper() in program_states:
-        checks.append(EligibilityCheck(check="state", result="pass",
-                                       detail=f"{state.upper()} is in the configured program states."))
+        checks.append(
+            EligibilityCheck(
+                check="state", result="pass", detail=f"{state.upper()} is in the configured program states."
+            )
+        )
     else:
-        checks.append(EligibilityCheck(
-            check="state", result="fail",
-            detail=f"{state.upper()} is not in configured program states ({', '.join(program_states)}); "
-            "verify current availability at wildfireprepared.org.",
-        ))
+        checks.append(
+            EligibilityCheck(
+                check="state",
+                result="fail",
+                detail=f"{state.upper()} is not in configured program states ({', '.join(program_states)}); "
+                "verify current availability at wildfireprepared.org.",
+            )
+        )
 
     dt = (dwelling_type or "").strip().lower() or None
     if dt is None:
-        checks.append(EligibilityCheck(check="dwelling_type", result="unknown", detail="Dwelling type not provided."))
+        checks.append(
+            EligibilityCheck(check="dwelling_type", result="unknown", detail="Dwelling type not provided.")
+        )
     elif dt in ELIGIBLE_TYPES:
-        checks.append(EligibilityCheck(check="dwelling_type", result="pass", detail=f"{dt} is a qualifying type."))
+        checks.append(
+            EligibilityCheck(check="dwelling_type", result="pass", detail=f"{dt} is a qualifying type.")
+        )
     elif dt == "manufactured":
         if year_built is None:
-            checks.append(EligibilityCheck(check="dwelling_type", result="unknown",
-                                           detail="HUD-code manufactured homes must be built after July 1994; "
-                                           "year_built is required."))
+            checks.append(
+                EligibilityCheck(
+                    check="dwelling_type",
+                    result="unknown",
+                    detail="HUD-code manufactured homes must be built after July 1994; "
+                    "year_built is required.",
+                )
+            )
         elif year_built >= 1995:
-            checks.append(EligibilityCheck(check="dwelling_type", result="pass",
-                                           detail=f"Manufactured home built {year_built} (after July 1994)."))
+            checks.append(
+                EligibilityCheck(
+                    check="dwelling_type",
+                    result="pass",
+                    detail=f"Manufactured home built {year_built} (after July 1994).",
+                )
+            )
         elif year_built == 1994:
-            checks.append(EligibilityCheck(check="dwelling_type", result="unknown",
-                                           detail="Built in 1994: must be after July 1994; confirm build date "
-                                           "from the HUD data plate."))
+            checks.append(
+                EligibilityCheck(
+                    check="dwelling_type",
+                    result="unknown",
+                    detail="Built in 1994: must be after July 1994; confirm build date "
+                    "from the HUD data plate.",
+                )
+            )
         else:
-            checks.append(EligibilityCheck(check="dwelling_type", result="fail",
-                                           detail=f"Manufactured home built {year_built} (on/before July 1994)."))
+            checks.append(
+                EligibilityCheck(
+                    check="dwelling_type",
+                    result="fail",
+                    detail=f"Manufactured home built {year_built} (on/before July 1994).",
+                )
+            )
     elif dt in CASE_BY_CASE_TYPES:
         if has_managing_entity:
-            checks.append(EligibilityCheck(check="dwelling_type", result="fail",
-                                           detail="Attached units with a managing entity (HOA/condo association "
-                                           "controlling exteriors) fall under the Multifamily standard."))
+            checks.append(
+                EligibilityCheck(
+                    check="dwelling_type",
+                    result="fail",
+                    detail="Attached units with a managing entity (HOA/condo association "
+                    "controlling exteriors) fall under the Multifamily standard.",
+                )
+            )
         elif all_owners_participate is False:
-            checks.append(EligibilityCheck(check="dwelling_type", result="fail",
-                                           detail="All unit owners must participate; individual units are not "
-                                           "eligible unless the entire building is designated."))
+            checks.append(
+                EligibilityCheck(
+                    check="dwelling_type",
+                    result="fail",
+                    detail="All unit owners must participate; individual units are not "
+                    "eligible unless the entire building is designated.",
+                )
+            )
         else:
-            checks.append(EligibilityCheck(check="dwelling_type", result="case_by_case",
-                                           detail="Owner-occupied attached units (up to 3) without a managing "
-                                           "entity are reviewed case-by-case; whole building must participate."))
+            checks.append(
+                EligibilityCheck(
+                    check="dwelling_type",
+                    result="case_by_case",
+                    detail="Owner-occupied attached units (up to 3) without a managing "
+                    "entity are reviewed case-by-case; whole building must participate.",
+                )
+            )
     elif dt in INELIGIBLE_TYPES:
         checks.append(EligibilityCheck(check="dwelling_type", result="fail", detail=INELIGIBLE_TYPES[dt]))
     else:
-        checks.append(EligibilityCheck(check="dwelling_type", result="unknown",
-                                       detail=f"Unrecognized dwelling type {dt!r}. Use one of: "
-                                       + ", ".join(DWELLING_TYPES)))
+        checks.append(
+            EligibilityCheck(
+                check="dwelling_type",
+                result="unknown",
+                detail=f"Unrecognized dwelling type {dt!r}. Use one of: " + ", ".join(DWELLING_TYPES),
+            )
+        )
 
     if stories_above_grade is None:
-        checks.append(EligibilityCheck(check="stories", result="unknown", detail="Stories above grade not provided."))
+        checks.append(
+            EligibilityCheck(check="stories", result="unknown", detail="Stories above grade not provided.")
+        )
     elif stories_above_grade <= 3:
-        checks.append(EligibilityCheck(check="stories", result="pass",
-                                       detail=f"{stories_above_grade} stories above grade (limit 3)."))
+        checks.append(
+            EligibilityCheck(
+                check="stories", result="pass", detail=f"{stories_above_grade} stories above grade (limit 3)."
+            )
+        )
     else:
-        checks.append(EligibilityCheck(check="stories", result="case_by_case",
-                                       detail=f"{stories_above_grade} stories exceeds 3; case-by-case review."))
+        checks.append(
+            EligibilityCheck(
+                check="stories",
+                result="case_by_case",
+                detail=f"{stories_above_grade} stories exceeds 3; case-by-case review.",
+            )
+        )
 
     if under_construction is None:
-        checks.append(EligibilityCheck(check="construction", result="unknown",
-                                       detail="Construction status not provided."))
+        checks.append(
+            EligibilityCheck(
+                check="construction", result="unknown", detail="Construction status not provided."
+            )
+        )
     elif under_construction:
-        checks.append(EligibilityCheck(check="construction", result="fail",
-                                       detail="Properties under active construction are not eligible."))
+        checks.append(
+            EligibilityCheck(
+                check="construction",
+                result="fail",
+                detail="Properties under active construction are not eligible.",
+            )
+        )
     else:
-        checks.append(EligibilityCheck(check="construction", result="pass", detail="Not under active construction."))
+        checks.append(
+            EligibilityCheck(check="construction", result="pass", detail="Not under active construction.")
+        )
     return checks
 
 

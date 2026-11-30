@@ -26,13 +26,17 @@ log = logging.getLogger(__name__)
 ACTION_STATUSES = {"non_compliant", "needs_changes"}
 
 
-def decide(status: str, confidence: float, item: RuleItem, base: float, compliant: float) -> tuple[str, list[str]]:
+def decide(
+    status: str, confidence: float, item: RuleItem, base: float, compliant: float
+) -> tuple[str, list[str]]:
     """Return (decision, review_reasons) for one item using asymmetric thresholds."""
     reasons: list[str] = []
     needed = compliant if status == "compliant" else base
     if confidence < needed:
-        reasons.append(f"confidence {confidence:.2f} below {'compliant ' if status == 'compliant' else ''}"
-                       f"threshold {needed:.2f}")
+        reasons.append(
+            f"confidence {confidence:.2f} below {'compliant ' if status == 'compliant' else ''}"
+            f"threshold {needed:.2f}"
+        )
     if status == "compliant" and item.photo_verifiable == "no":
         reasons.append("requirement cannot be verified from photos alone; documentation required")
     return ("needs_human_review" if reasons else "auto_accepted"), reasons
@@ -46,7 +50,9 @@ def roll_up(statuses: list[str]) -> Status:
     return max(relevant, key=STATUS_SEVERITY.__getitem__)  # type: ignore[return-value]
 
 
-def _item_result(item: RuleItem, f: LLMItemFinding | None, n_photos: int, base: float, compliant: float) -> ItemResult:
+def _item_result(
+    item: RuleItem, f: LLMItemFinding | None, n_photos: int, base: float, compliant: float
+) -> ItemResult:
     if f is None:
         status, conf = "needs_more_info", 0.0
         data = dict(
@@ -113,8 +119,10 @@ class Assessor:
         try:
             raw = await self.fetcher.fetch(ref)
             img = await asyncio.to_thread(
-                normalize_image, raw,
-                max_edge=self.settings.image_max_edge, quality=self.settings.image_jpeg_quality,
+                normalize_image,
+                raw,
+                max_edge=self.settings.image_max_edge,
+                quality=self.settings.image_jpeg_quality,
             )
         except (FetchError, ImageError) as e:
             info.error = str(e)
@@ -144,7 +152,8 @@ class Assessor:
             raise ValueError("photo_urls must contain at least one photo")
         if len(photo_urls) > self.settings.max_photos_per_call:
             raise ValueError(
-                f"{len(photo_urls)} photos exceeds WFPH_MAX_PHOTOS_PER_CALL={self.settings.max_photos_per_call}; "
+                f"{len(photo_urls)} photos exceeds WFPH_MAX_PHOTOS_PER_CALL="
+                f"{self.settings.max_photos_per_call}; "
                 "split into multiple calls or choose the most relevant photos"
             )
         base, compliant = self.settings.thresholds(confidence_threshold)
@@ -156,9 +165,17 @@ class Assessor:
         errors = [f"photo {p.index}: {p.error}" for p in photos if not p.ok]
 
         result = AreaAssessment(
-            area_id=area.id, area_name=area.name, level=level, status="needs_more_info",
-            decision="needs_human_review", confidence=0.0, items=[], photos=photos,
-            thresholds=thresholds, provider=self.provider.name, errors=errors,
+            area_id=area.id,
+            area_name=area.name,
+            level=level,
+            status="needs_more_info",
+            decision="needs_human_review",
+            confidence=0.0,
+            items=[],
+            photos=photos,
+            thresholds=thresholds,
+            provider=self.provider.name,
+            errors=errors,
         )
 
         findings: dict[str, LLMItemFinding] = {}
@@ -190,8 +207,9 @@ class Assessor:
                 valid = {i.id for i in items}
                 for f in vr.response.items:
                     if f.item_id in valid and f.item_id not in findings:
-                        f.evidence_photo_indices = [sent_to_orig[i] for i in f.evidence_photo_indices
-                                                    if i in sent_to_orig]
+                        f.evidence_photo_indices = [
+                            sent_to_orig[i] for i in f.evidence_photo_indices if i in sent_to_orig
+                        ]
                         findings[f.item_id] = f
                 by_orig = {p.index: p for p in photos}
                 for note in vr.response.photos:
@@ -206,10 +224,13 @@ class Assessor:
         result.decision = "needs_human_review" if needs_review else "auto_accepted"
         result.confidence = round(min((r.confidence for r in result.items), default=0.0), 3)
         result.remediation_actions = [
-            f"{r.item_id}: {r.remediation}" for r in result.items if r.status in ACTION_STATUSES and r.remediation
+            f"{r.item_id}: {r.remediation}"
+            for r in result.items
+            if r.status in ACTION_STATUSES and r.remediation
         ]
         result.info_requests = [
             f"{r.item_id}: {r.additional_info_needed}"
-            for r in result.items if r.status == "needs_more_info" and r.additional_info_needed
+            for r in result.items
+            if r.status == "needs_more_info" and r.additional_info_needed
         ]
         return result

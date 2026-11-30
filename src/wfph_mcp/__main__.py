@@ -18,8 +18,11 @@ def main(argv: list[str] | None = None) -> None:
     args = p.parse_args(argv)
 
     # Logs go to stderr so they never corrupt the stdio protocol stream.
-    logging.basicConfig(stream=sys.stderr, level=settings.log_level.upper(),
-                        format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    logging.basicConfig(
+        stream=sys.stderr,
+        level=settings.log_level.upper(),
+        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+    )
 
     from .server import create_server
 
