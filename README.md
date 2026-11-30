@@ -75,7 +75,7 @@ All settings are environment variables with the `WFPH_` prefix. They can also be
 | Variable | Default | Purpose |
 |---|---|---|
 | `OPENAI_API_KEY` | – | OpenAI API key (read by the OpenAI SDK; never logged) |
-| `WFPH_OPENAI_MODEL` | `gpt-5-mini` | Vision model (any Responses-API model with image input + structured outputs) |
+| `WFPH_OPENAI_MODEL` | `gpt-6-luna` | Vision model (any Responses-API model with image input + structured outputs) |
 | `WFPH_OPENAI_REASONING_EFFORT` | `low` | For reasoning models; empty to omit |
 | `WFPH_OPENAI_BASE_URL` | – | OpenAI-compatible endpoint |
 | `WFPH_IMAGE_MAX_EDGE` | `1600` | Long edge (px) after downscaling |
@@ -237,7 +237,7 @@ must be after July 1994), `attached_unit` (case-by-case), `condominium`, `multif
               "sent_bytes": 312000, "relevant": true, "description": "..."}],
   "remediation_actions": ["item_id: ..."], "info_requests": ["item_id: ..."],
   "notes": "...", "thresholds": {"base": 0.7, "compliant": 0.85},
-  "provider": "openai", "model": "gpt-5-mini-...",
+  "provider": "openai", "model": "gpt-6-luna-...",
   "usage": {"input_tokens": 5000, "output_tokens": 1300, "total_tokens": 6300},
   "latency_ms": 14000, "errors": []
 }
@@ -316,7 +316,7 @@ uv run python scripts/smoke_test.py                       # zone_0_5, wall_base_
 uv run python scripts/smoke_test.py --areas roof --photos 3 --json /tmp/out.json
 ```
 
-A typical run costs about 27k tokens and takes about 25 s for 4 areas × 4 photos with `gpt-5-mini`.
+A typical run costs about 27k tokens and takes about 25 s for 4 areas × 4 photos with `gpt-6-luna`.
 
 **Evaluation.**
 

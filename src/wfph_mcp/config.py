@@ -38,7 +38,7 @@ class Settings(BaseSettings):
 
     # Vision provider
     provider: Literal["openai"] = "openai"
-    openai_model: str = "gpt-5-mini"
+    openai_model: str = "gpt-6-luna"
     openai_base_url: str | None = None
     openai_reasoning_effort: Literal["minimal", "low", "medium", "high"] | None = "low"
     openai_timeout_s: float = 180.0
